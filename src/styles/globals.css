@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-hacker-darker text-white font-mono;
+  background: linear-gradient(135deg, #050810 0%, #0a0e27 100%);
+  color: #00ff41;
+}
+
+/* Hacker theme scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-hacker-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-hacker-green rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-hacker-cyan;
+}
+
+/* Glitch effect */
+@keyframes glitch {
+  0% {
+    clip-path: inset(40% 0 61% 0);
+    transform: translate(0);
+  }
+  20% {
+    clip-path: inset(92% 0 1% 0);
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    clip-path: inset(43% 0 1% 0);
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    clip-path: inset(25% 0 58% 0);
+    transform: translate(2px, -2px);
+  }
+  80% {
+    clip-path: inset(54% 0 7% 0);
+    transform: translate(2px, 2px);
+  }
+  100% {
+    clip-path: inset(58% 0 43% 0);
+    transform: translate(0);
+  }
+}
+
+.glitch {
+  animation: glitch 0.3s infinite;
+}
+
+/* Neon glow effect */
+.neon-glow {
+  text-shadow: 0 0 10px #00ff41, 0 0 20px #00ff41, 0 0 30px #00ff41;
+}
+
+.neon-glow-cyan {
+  text-shadow: 0 0 10px #00d9ff, 0 0 20px #00d9ff, 0 0 30px #00d9ff;
+}
+
+.neon-glow-purple {
+  text-shadow: 0 0 10px #b300ff, 0 0 20px #b300ff, 0 0 30px #b300ff;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply px-4 py-2 bg-hacker-green text-hacker-darker font-bold rounded border-2 border-hacker-green hover:bg-hacker-cyan hover:border-hacker-cyan transition-all;
+}
+
+.btn-secondary {
+  @apply px-4 py-2 bg-transparent text-hacker-green border-2 border-hacker-green rounded hover:bg-hacker-green hover:text-hacker-darker transition-all;
+}
+
+.btn-danger {
+  @apply px-4 py-2 bg-hacker-red text-white font-bold rounded border-2 border-hacker-red hover:bg-hacker-purple hover:border-hacker-purple transition-all;
+}
+
+/* Input styles */
+input, textarea, select {
+  @apply bg-hacker-dark border-2 border-hacker-green text-hacker-green rounded px-3 py-2 focus:outline-none focus:border-hacker-cyan focus:ring-2 focus:ring-hacker-cyan;
+}
+
+input::placeholder, textarea::placeholder {
+  @apply text-hacker-green opacity-50;
+}
+
+/* Card styles */
+.card {
+  @apply bg-hacker-dark border-2 border-hacker-green rounded p-4 hover:border-hacker-cyan transition-all;
+}
+
+.card-hover {
+  @apply card hover:shadow-lg hover:shadow-hacker-green/50;
+}
+
+/* Verified badge */
+.verified-badge {
+  @apply inline-flex items-center gap-1 px-2 py-1 bg-hacker-cyan text-hacker-darker rounded-full text-xs font-bold;
+}
+
+/* Loading animation */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+}
